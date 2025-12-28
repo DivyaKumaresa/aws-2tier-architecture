@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # AWS 2-Tier Architecture Project (EC2 + RDS)
 
 ## 📌 Project Overview
@@ -63,3 +64,8 @@ Example:
 ```bash
 ssh -i TwoTier-Key.pem ec2-user@<EC2-PUBLIC-IP>
 mysql -h <RDS-ENDPOINT> -u admin -p
+=======
+# aws-2tier-architecture
+AWS 2-TIER ARCHITECTURE USING EC2 AND RDS
+>>>>>>> 241d74171d99754bcb401248f97bd28ed4deff9d
+# aws-2tier-architecture
