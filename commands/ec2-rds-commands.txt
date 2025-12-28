@@ -1,0 +1,25 @@
+# ============================================
+# AWS 2-Tier Architecture – EC2 to RDS Commands
+# ============================================
+
+# 1. Securely connect to EC2 using SSH
+ssh -i TwoTier-Key.pem ec2-user@<EC2-PUBLIC-IP>
+
+# 2. Verify operating system (Amazon Linux 2023)
+cat /etc/os-release
+
+# 3. Update system packages
+sudo yum update -y
+
+# 4. Install MariaDB client (used to connect to MySQL RDS)
+sudo dnf install mariadb105 -y
+
+# 5. Verify MySQL/MariaDB client installation
+mysql --version
+
+# 6. Connect from EC2 to RDS MySQL database
+mysql -h <RDS-ENDPOINT> -u admin -p
+
+# 7. Validate database access
+SHOW DATABASES;
+USE appdb;
