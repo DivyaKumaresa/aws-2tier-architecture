@@ -1,0 +1,2 @@
+# aws-2tier-architecture
+AWS 2-TIER ARCHITECTURE USING EC2 AND RDS
