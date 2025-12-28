@@ -1,62 +1,103 @@
-<<<<<<< HEAD
-# AWS 2-Tier Architecture Project (EC2 + RDS)
+# 🚀 AWS 2-Tier Architecture Project (EC2 + RDS)
+
+A hands-on AWS project demonstrating a **secure and production-style 2-tier architecture**, where an application running on Amazon EC2 communicates with a private Amazon RDS MySQL database using VPC networking and Security Groups.
+
+---
 
 ## 📌 Project Overview
-This project demonstrates a secure **2-tier architecture on AWS**, where:
-- The **application tier** runs on an Amazon EC2 instance in a **public subnet**
-- The **database tier** runs on Amazon RDS (MySQL) in **private subnets**
-- Communication between tiers is controlled using **VPC networking and Security Groups**
 
-This setup follows real-world cloud best practices for security and scalability.
-
----
-
-## 🏗️ Architecture Overview
-- Custom VPC with public and private subnets
-- Internet Gateway attached to public subnet
-- EC2 deployed in public subnet
-- RDS MySQL deployed in private subnets across multiple Availability Zones
-- Security Groups used to restrict access between tiers
+This project was built to understand and implement **real-world cloud architecture concepts**, including:
+- Network isolation using public and private subnets
+- Secure communication between application and database layers
+- Monitoring and validation using AWS tools
 
 ---
 
-## 🔐 Security Implementation
-- EC2 Security Group allows:
-  - SSH (22) for secure access
-  - HTTP (80) for application access
-- RDS Security Group allows:
-  - MySQL (3306) access **only from EC2 Security Group**
-- RDS has **no public access**, ensuring database isolation
+## 🏗️ Architecture Summary
+
+**2-Tier Architecture Design:**
+- **Application Tier**: Amazon EC2 in a public subnet
+- **Database Tier**: Amazon RDS (MySQL) in private subnets (Multi-AZ)
+- **Internet Gateway**: Allows public access only to EC2
+- **Security Groups**: Enforce least-privilege access
+
+> 🔐 The database has **no public access** and is reachable only from the EC2 instance.
+
+---
+
+## 🖥️ Step 1: Application Tier (EC2)
+
+An Amazon EC2 instance was launched in a public subnet to host a sample web application.
+
+**Proof: Application running in browser**
+
+![Application Running](screenshots/app-running-browser.png)
+
+---
+
+## 🔐 Step 2: Secure Access to EC2 (SSH)
+
+Secure access to the EC2 instance was established using SSH key-based authentication via Git Bash.
+
+![SSH Access](screenshots/git-ssh-mysql.png)
+
+---
+
+## 🗄️ Step 3: Database Tier (Amazon RDS – MySQL)
+
+An Amazon RDS MySQL database was deployed in private subnets across multiple Availability Zones.
+
+**Proof: EC2 → RDS connectivity**
+
+![EC2 to RDS Connection](screenshots/ec2-rds-connection.png)
+
+---
+
+## 🌐 Step 4: Networking Configuration
+
+The architecture uses a custom VPC with proper subnet segmentation and routing.
+
+### Subnets
+![Subnets](screenshots/subnets.png)
+
+### Route Tables
+![Route Tables](screenshots/route-tables.png)
+
+---
+
+## 🛡️ Step 5: Security Groups
+
+Security Groups were configured following least-privilege principles:
+- EC2 allows SSH (22) and HTTP (80)
+- RDS allows MySQL (3306) **only from EC2 Security Group**
+
+![Security Groups](screenshots/security-groups.png)
+
+---
+
+## 📊 Step 6: Monitoring & Validation
+
+Amazon CloudWatch was used to monitor EC2 instance performance and CPU utilization.
+
+![CPU Utilization](screenshots/cpu-utilization.png)
 
 ---
 
 ## ⚙️ AWS Services Used
+
 - Amazon EC2
 - Amazon RDS (MySQL)
 - Amazon VPC
+- Security Groups
 - Internet Gateway
 - Route Tables
-- Security Groups
 - Amazon CloudWatch
 
 ---
 
-## 🧪 Proof of Implementation
-The following screenshots prove that the architecture is correctly implemented:
+## 💻 Commands Reference
 
-- Application running in browser (served from EC2)
-- Secure SSH access to EC2
-- Successful EC2 → RDS database connection
-- VPC subnets and route tables
-- Security group rules
-- CPU utilization metrics from CloudWatch
-
-Screenshots are available in the `screenshots/` folder.
-
----
-
-## 💻 Commands Used
-Key commands used during implementation are documented here:
+All important commands used during the project are documented here:
 
 📄 `commands/ec2-rds-commands.txt`
 
@@ -64,8 +105,3 @@ Example:
 ```bash
 ssh -i TwoTier-Key.pem ec2-user@<EC2-PUBLIC-IP>
 mysql -h <RDS-ENDPOINT> -u admin -p
-=======
-# aws-2tier-architecture
-AWS 2-TIER ARCHITECTURE USING EC2 AND RDS
->>>>>>> 241d74171d99754bcb401248f97bd28ed4deff9d
-# aws-2tier-architecture
