@@ -49,7 +49,7 @@ An Amazon RDS MySQL database was deployed in private subnets across multiple Ava
 
 **Proof: EC2 → RDS connectivity**
 
-![EC2 to RDS Connection](screenshots/ec2-rds-connection.png)
+![EC2 to RDS Connection](screenshots/ec2-rds-connection.png.png)
 
 ---
 
